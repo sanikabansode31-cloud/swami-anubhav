@@ -1,0 +1,592 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Swami Anubhav - A spiritual home for devotees of Shree Swami Samarth and all Gods.">
+    <title>Swami Anubhav | A Divine Spiritual Home</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* DIGITAL JAPAMALA */
+        .japamala-section {
+            padding: 75px 8%;
+            background: #fff7e8;
+            text-align: center;
+        }
+
+        .japamala-card {
+            max-width: 650px;
+            margin: 35px auto 0;
+            padding: 35px 25px;
+            background: white;
+            border: 1px solid #ead8b5;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(120, 80, 20, 0.10);
+        }
+
+        .japamala-card h3 {
+            color: #8b4b16;
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        .japamala-mantra {
+            color: #a85d19;
+            font-size: 22px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .japamala-count {
+            font-size: 35px;
+            font-weight: bold;
+            color: #8b4b16;
+            margin: 15px 0;
+        }
+
+        .japamala-count span {
+            font-size: 19px;
+            color: #777;
+        }
+
+        .japamala-stats {
+            display: flex;
+            justify-content: center;
+            gap: 35px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .japamala-stat {
+            color: #62584d;
+            line-height: 1.8;
+        }
+
+        .japamala-stat strong {
+            display: block;
+            color: #a85d19;
+            font-size: 24px;
+        }
+
+        .bead-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 9px;
+            max-width: 430px;
+            margin: 25px auto;
+        }
+
+        .japamala-bead {
+            width: 19px;
+            height: 19px;
+            border-radius: 50%;
+            background: #ead8b5;
+            border: 1px solid #c69b60;
+            margin: auto;
+            transition: background 0.2s ease;
+        }
+
+        .japamala-bead.active {
+            background: #a85d19;
+            border-color: #753b0c;
+            box-shadow: 0 0 6px rgba(168, 93, 25, 0.35);
+        }
+
+        .japamala-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .japamala-actions button {
+            padding: 13px 25px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        .chant-btn {
+            background: #a85d19;
+            color: white;
+        }
+
+        .chant-btn:hover {
+            background: #753b0c;
+        }
+
+        .reset-btn {
+            background: #eee4d4;
+            color: #70451f;
+        }
+
+        .reset-btn:hover {
+            background: #dfcba9;
+        }
+
+        .japamala-message {
+            color: #8b4b16;
+            margin-top: 20px;
+            font-weight: 600;
+            min-height: 24px;
+        }
+
+        /* DEVOTEE EXPERIENCE VIDEOS */
+        .video-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .video-item {
+            min-width: 0;
+            text-align: center;
+        }
+
+        .video-frame {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            border-radius: 12px;
+            background: #ead8b5;
+        }
+
+        .video-frame iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .video-caption {
+            margin: 12px 0 6px;
+            font-weight: 600;
+        }
+
+        .video-source-link,
+        .written-experience-link {
+            display: inline-block;
+            color: #8b4b16;
+            font-weight: bold;
+            text-decoration: none;
+            margin-top: 8px;
+        }
+
+        .video-source-link:hover,
+        .written-experience-link:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            .bead-grid {
+                grid-template-columns: repeat(9, 1fr);
+                gap: 10px;
+            }
+
+            .japamala-section {
+                padding: 55px 6%;
+            }
+
+            .japamala-card {
+                padding: 25px 15px;
+            }
+
+            .video-gallery {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo">🪷 Swami Anubhav</div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#experiences">Devotee Experiences</a>
+            <a href="#prayers">Prayers</a>
+        </nav>
+
+        <select class="language-btn" id="languageSelect">
+            <option value="en">🌐 English</option>
+            <option value="mr">मराठी</option>
+            <option value="hi">हिन्दी</option>
+        </select>
+    </header>
+
+    <main>
+        <!-- HOME SECTION -->
+        <section class="hero" id="home">
+            <div class="hero-layout">
+                <div class="hero-content">
+                    <p class="welcome">🙏 Shree Swami Samarth 🙏</p>
+
+                    <h1>A Divine Place for Faith, Peace & Devotion</h1>
+
+                    <p class="hero-description">
+                        Discover devotion, explore divine stories,
+                        share your experiences and find peace
+                        through the blessings of God.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="#prayers" class="primary-btn">Explore Devotion</a>
+                        <a href="#experiences" class="secondary-btn">Share Your Experience</a>
+                    </div>
+                </div>
+
+                <div class="hero-image">
+                    <img src="swami-samarth.png" alt="Shree Swami Samarth">
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section class="about" id="about">
+            <h2>Welcome to Swami Anubhav</h2>
+            <p>
+                A spiritual home where faith connects hearts,
+                devotion brings peace and every devotee has
+                a place to share their journey.
+            </p>
+        </section>
+
+        <!-- DEVOTEE EXPERIENCES SECTION -->
+        <section class="experiences" id="experiences">
+            <div class="section-heading">
+                <p class="section-label">🙏 Real Faith. Real Experiences.</p>
+                <h2>Devotee Experiences</h2>
+                <p>
+                    Every devotee has a story. Discover inspiring experiences
+                    and moments of faith shared by devotees of Shree Swami Samarth.
+                </p>
+            </div>
+
+            <div class="experience-container">
+                <div class="experience-card">
+                    <div class="video-gallery">
+                        <div class="video-item">
+                            <div class="video-frame">
+                                <iframe
+                                    src="https://www.youtube-nocookie.com/embed/cgowFMjpa7k"
+                                    title="Swami Samarth devotee experiences"
+                                    loading="lazy"
+                                    referrerpolicy="strict-origin-when-cross-origin"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                    allowfullscreen>
+                                </iframe>
+                            </div>
+                            <p class="video-caption">स्वामी समर्थांचे भक्तांचे अनुभव</p>
+                            <a class="video-source-link"
+                               href="https://www.youtube.com/watch?v=cgowFMjpa7k"
+                               target="_blank"
+                               rel="noopener noreferrer">Watch on YouTube</a>
+                        </div>
+
+                        <div class="video-item">
+                            <div class="video-frame">
+                                <iframe
+                                    src="https://www.youtube-nocookie.com/embed/IOgkNofKLLA"
+                                    title="Swami Samarth Anubhav Prachiti"
+                                    loading="lazy"
+                                    referrerpolicy="strict-origin-when-cross-origin"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                    allowfullscreen>
+                                </iframe>
+                            </div>
+                            <p class="video-caption">स्वामी समर्थ अनुभव प्रचिती</p>
+                            <a class="video-source-link"
+                               href="https://www.youtube.com/watch?v=IOgkNofKLLA"
+                               target="_blank"
+                               rel="noopener noreferrer">Watch on YouTube</a>
+                        </div>
+                    </div>
+
+                    <h3>Stories of Faith</h3>
+                    <p>
+                        Watch devotees share their personal experiences
+                        and journeys of devotion.
+                    </p>
+                </div>
+
+                <div class="experience-card">
+                    <div class="story-placeholder">
+                        <span>🪷</span>
+                    </div>
+
+                    <h3>Written Experiences</h3>
+                    <p>
+                        Read heartfelt stories of faith, devotion
+                        and personal spiritual journeys.
+                    </p>
+
+                    <a class="written-experience-link"
+                       href="https://swamititheaamhi.wordpress.com/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Read Devotee Experiences →
+                    </a>
+                </div>
+            </div>
+
+            <div class="share-experience">
+                <h3>Have an Experience to Share?</h3>
+                <p>
+                    Your experience might inspire another devotee.
+                    Share your story with our spiritual community.
+                </p>
+
+                <button class="share-btn" type="button">
+                    🙏 Share Your Experience
+                </button>
+            </div>
+        </section>
+
+        <!-- NITYA SEVA AND SACRED BOOKS SECTION -->
+        <section class="nitya-seva" id="nitya-seva">
+            <div class="section-heading">
+                <p class="section-label">🪔 A Daily Journey of Devotion</p>
+                <h2>Nitya Seva & Sacred Books</h2>
+                <p>
+                    Bring peace into your daily life through prayer,
+                    seva and the divine teachings of Shree Swami Samarth.
+                </p>
+            </div>
+
+            <div class="seva-container">
+                <div class="seva-card">
+                    <div class="seva-icon">🙏</div>
+                    <h3>Daily Nitya Seva</h3>
+                    <p>
+                        Follow your daily spiritual routine with prayers,
+                        naam smaran and devotion to Shree Swami Samarth.
+                    </p>
+                    <a href="https://www.swamisamarth.co.in/mr/posts/namasmaran"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="seva-link">
+                        Explore Nitya Seva →
+                    </a>
+                </div>
+
+                <div class="seva-card">
+                    <div class="seva-icon">📖</div>
+                    <h3>Shree Swami Charitra Saramrut</h3>
+                    <p>
+                        Read about the divine life, teachings and blessings
+                        of Shree Swami Samarth.
+                    </p>
+                    <a href="https://brahmabhakti.com/sampurn-swami-samarth-charitra-saramrut-adhyay-1-18/"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="seva-link">
+                        Read the Sacred Book →
+                    </a>
+                </div>
+
+                <div class="seva-card">
+                    <div class="seva-icon">🪷</div>
+                    <h3>Mantras & Naam Smaran</h3>
+                    <p>
+                        Spend a few peaceful moments chanting the name
+                        of Shree Swami Samarth every day.
+                    </p>
+                    <a href="https://stotrams.com/collection/sect-datta"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="seva-link">
+                        Explore Mantras →
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- DIGITAL JAPAMALA SECTION -->
+        <section class="japamala-section" id="japamala">
+            <div class="section-heading">
+                <p class="section-label">📿 A Moment of Peace and Devotion</p>
+                <h2>Digital Japamala</h2>
+                <p>
+                    Chant the sacred name of Shree Swami Samarth
+                    and complete your 108-bead Japamala at your own pace.
+                </p>
+            </div>
+
+            <div class="japamala-card">
+                <h3>🙏 Shree Swami Samarth 🙏</h3>
+                <p>Chant with faith. Count with devotion.</p>
+
+                <div class="japamala-mantra">श्री स्वामी समर्थ</div>
+
+                <div class="japamala-count">
+                    <span id="beadCount">0</span>
+                    <span>/ 108 Beads</span>
+                </div>
+
+                <div class="japamala-stats">
+                    <div class="japamala-stat">
+                        <strong id="roundCount">0</strong>
+                        Completed Rounds
+                    </div>
+
+                    <div class="japamala-stat">
+                        <strong id="totalCount">0</strong>
+                        Total Chants
+                    </div>
+                </div>
+
+                <div class="bead-grid"
+                     id="beadGrid"
+                     aria-label="108 bead Japamala counter">
+                </div>
+
+                <div class="japamala-actions">
+                    <button type="button" class="chant-btn" id="chantButton">
+                        🙏 Count Chant
+                    </button>
+
+                    <button type="button" class="reset-btn" id="resetButton">
+                        ↻ Reset
+                    </button>
+                </div>
+
+                <p class="japamala-message"
+                   id="japamalaMessage"
+                   aria-live="polite">
+                    Begin your chanting journey.
+                </p>
+            </div>
+        </section>
+
+        <!-- PRAYERS SECTION -->
+        <section class="prayers" id="prayers">
+            <h2>Explore Divine Devotion</h2>
+            <p>Mantras, Aartis, Sacred Books and Divine Stories.</p>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>🙏 Shree Swami Samarth 🙏</p>
+        <p>Made with devotion and love.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+    <!-- DIGITAL JAPAMALA FUNCTIONALITY -->
+    <script>
+        let currentBead = 0;
+        let completedRounds = 0;
+        let totalChants = 0;
+
+        const beadGrid = document.getElementById("beadGrid");
+        const beadCount = document.getElementById("beadCount");
+        const roundCount = document.getElementById("roundCount");
+        const totalCount = document.getElementById("totalCount");
+        const japamalaMessage = document.getElementById("japamalaMessage");
+
+        // Create 108 beads
+        for (let i = 0; i < 108; i++) {
+            const bead = document.createElement("span");
+            bead.className = "japamala-bead";
+            beadGrid.appendChild(bead);
+        }
+
+        const beads = document.querySelectorAll(".japamala-bead");
+
+        // Load saved progress
+        const savedJapamala = localStorage.getItem("swamiJapamala");
+
+        if (savedJapamala) {
+            try {
+                const saved = JSON.parse(savedJapamala);
+
+                if (
+                    Number.isInteger(saved.currentBead) &&
+                    saved.currentBead >= 0 &&
+                    saved.currentBead <= 108 &&
+                    Number.isInteger(saved.completedRounds) &&
+                    saved.completedRounds >= 0 &&
+                    Number.isInteger(saved.totalChants) &&
+                    saved.totalChants >= 0
+                ) {
+                    currentBead = saved.currentBead;
+                    completedRounds = saved.completedRounds;
+                    totalChants = saved.totalChants;
+                }
+            } catch (error) {
+                localStorage.removeItem("swamiJapamala");
+            }
+        }
+
+        function saveJapamala() {
+            const progress = {
+                currentBead,
+                completedRounds,
+                totalChants
+            };
+
+            localStorage.setItem("swamiJapamala", JSON.stringify(progress));
+        }
+
+        function updateJapamala() {
+            beadCount.textContent = currentBead;
+            roundCount.textContent = completedRounds;
+            totalCount.textContent = totalChants;
+
+            beads.forEach((bead, index) => {
+                bead.classList.toggle("active", index < currentBead);
+            });
+
+            saveJapamala();
+        }
+
+        // Count each chant
+        document.getElementById("chantButton").addEventListener("click", function () {
+            if (currentBead === 108) {
+                currentBead = 0;
+            }
+
+            currentBead++;
+            totalChants++;
+
+            if (currentBead === 108) {
+                completedRounds++;
+                japamalaMessage.textContent =
+                    "🙏 Wonderful! You completed one Japamala round!";
+            } else {
+                japamalaMessage.textContent =
+                    "Shree Swami Samarth 🙏 Keep chanting with devotion.";
+            }
+
+            updateJapamala();
+        });
+
+        // Reset counter
+        document.getElementById("resetButton").addEventListener("click", function () {
+            currentBead = 0;
+            completedRounds = 0;
+            totalChants = 0;
+
+            japamalaMessage.textContent =
+                "Your Japamala counter has been reset. Begin again with devotion.";
+
+            updateJapamala();
+        });
+
+        // Display saved progress
+        updateJapamala();
+    </script>
+</body>
+</html>
